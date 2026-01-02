@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/minecraft-no-mining-diamond-gear-guide"
+    }
+  ]
+}

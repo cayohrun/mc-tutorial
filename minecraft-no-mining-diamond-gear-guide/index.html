@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>零挖礦全鑽裝 - 村民交易終極教科書</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;500;700;900&display=swap');
+
+        body { font-family: 'Noto Sans TC', 'Noto Sans JP', 'Inter', sans-serif; scroll-behavior: smooth; }
+        body[data-lang="en"] { font-family: 'Inter', sans-serif; }
+        body[data-lang="ja"] { font-family: 'Noto Sans JP', sans-serif; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #1a202c; }
+        ::-webkit-scrollbar-thumb { background: #48bb78; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38a169; }
+
+        .mc-bg-pattern { background-color: #1a202c; background-image: radial-gradient(#2d3748 1px, transparent 1px); background-size: 20px 20px; }
+        .step-card { border-left: 4px solid #48bb78; }
+        .hero-farm { background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('https://img.youtube.com/vi/GvDkUNNDyDY/maxresdefault.jpg'); background-size: cover; background-position: center; }
+        .plan-card { transition: transform 0.2s; }
+        .plan-card:hover { transform: translateY(-5px); }
+        .iso-step { transform: perspective(1000px) rotateX(10deg); transition: transform 0.3s; }
+        .iso-step:hover { transform: perspective(1000px) rotateX(0deg) scale(1.02); }
+        .video-card:hover .play-icon { transform: scale(1.1); color: #ff0000; }
+
+        /* Language Switcher */
+        .lang-switcher { position: relative; }
+        .lang-btn { background: transparent; border: 1px solid #4a5568; padding: 6px 12px; border-radius: 6px; color: #a0aec0; font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+        .lang-btn:hover { border-color: #48bb78; color: #48bb78; }
+        .lang-dropdown { position: absolute; top: 100%; right: 0; margin-top: 4px; background: #2d3748; border: 1px solid #4a5568; border-radius: 8px; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all 0.2s; min-width: 120px; z-index: 100; }
+        .lang-switcher:hover .lang-dropdown, .lang-dropdown:hover { opacity: 1; visibility: visible; transform: translateY(0); }
+        .lang-option { display: block; width: 100%; padding: 10px 14px; text-align: left; color: #e2e8f0; font-size: 13px; cursor: pointer; transition: background 0.15s; border: none; background: transparent; }
+        .lang-option:hover { background: #4a5568; }
+        .lang-option.active { color: #48bb78; background: #1a202c; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 flex h-screen overflow-hidden" data-lang="zh-TW">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-64 bg-gray-800 flex-shrink-0 border-r border-gray-700 hidden md:flex flex-col overflow-y-auto no-print">
+        <div class="p-6 border-b border-gray-700">
+            <h1 class="text-2xl font-black text-green-400 tracking-tighter"><i class="fas fa-gem mr-2"></i><span data-i18n="title">零挖礦全鑽裝</span></h1>
+            <p class="text-xs text-gray-500 mt-2" data-i18n="subtitle">Minecraft Java 1.21+ 教科書</p>
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <a href="#intro" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-info-circle w-6 text-center"></i> <span data-i18n="nav_intro">核心觀念</span></a>
+            <a href="#phase1" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-tree w-6 text-center"></i> <span data-i18n="nav_phase1">第一階段：原始積累</span></a>
+            <a href="#iron-farm-hero" class="block px-4 py-2 rounded bg-red-600 text-white font-bold hover:bg-red-700 transition shadow-lg animate-pulse"><i class="fas fa-industry w-6 text-center"></i> <span data-i18n="nav_iron">鐵魔像農場 (必看)</span></a>
+            <a href="#leveling-strategy" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-chess-pawn w-6 text-center"></i> <span data-i18n="nav_unlock">關鍵：解鎖鐵交易</span></a>
+            <a href="#phase3" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-user-friends w-6 text-center"></i> <span data-i18n="nav_phase3">第三階段：交易所</span></a>
+            <a href="#discount" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-percent w-6 text-center"></i> <span data-i18n="nav_discount">進階：壓榨機制</span></a>
+            <a href="#endgame" class="block px-4 py-2 rounded hover:bg-gray-700 text-gray-300 hover:text-white transition"><i class="fas fa-check-double w-6 text-center"></i> <span data-i18n="nav_endgame">最終畢業清單</span></a>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-xs text-gray-500 text-center">
+            &copy; 2025 Villager Trading Corp.
+        </div>
+    </aside>
+
+    <!-- Fixed Language Switcher (Desktop) -->
+    <div class="hidden md:block fixed top-4 right-6 z-50">
+        <div class="lang-switcher">
+            <button class="lang-btn bg-gray-800/90 backdrop-blur-sm">
+                <i class="fas fa-globe"></i>
+                <span id="current-lang">繁中</span>
+                <i class="fas fa-chevron-down text-[10px]"></i>
+            </button>
+            <div class="lang-dropdown">
+                <button class="lang-option active" data-lang="zh-TW">繁體中文</button>
+                <button class="lang-option" data-lang="en">English</button>
+                <button class="lang-option" data-lang="ja">日本語</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto mc-bg-pattern relative">
+        <!-- Mobile Header -->
+        <div class="md:hidden bg-gray-800 p-4 sticky top-0 z-50 border-b border-gray-700 flex justify-between items-center shadow-lg">
+            <h1 class="text-xl font-bold text-green-400" data-i18n="title">零挖礦全鑽裝</h1>
+            <div class="flex items-center gap-2">
+                <div class="lang-switcher">
+                    <button class="lang-btn text-xs px-2 py-1">
+                        <i class="fas fa-globe"></i>
+                        <span id="current-lang-mobile">繁中</span>
+                    </button>
+                    <div class="lang-dropdown">
+                        <button class="lang-option active" data-lang="zh-TW">繁體中文</button>
+                        <button class="lang-option" data-lang="en">English</button>
+                        <button class="lang-option" data-lang="ja">日本語</button>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="text-white p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-5xl mx-auto p-6 md:p-12 md:pt-0 space-y-16">
+
+            <!-- Hero Section -->
+            <section id="intro" class="text-center py-10">
+                <div class="inline-block p-4 rounded-full bg-gray-800 border-2 border-green-500 mb-6 shadow-[0_0_15px_rgba(72,187,120,0.5)]">
+                    <i class="fas fa-gem text-5xl text-green-400"></i>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-6" data-i18n="hero_title">不挖一顆鑽石，取得最強裝備</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_desc">本攻略的核心在於顛覆傳統「挖礦 -> 製作」的流程。<br>我們利用 <span class="text-green-400 font-bold">村民交易</span> 與 <span class="text-green-400 font-bold">自動化農場</span>，將可再生資源轉化為頂級附魔裝備。</p>
+            </section>
+
+            <!-- Phase 1 -->
+            <section id="phase1" class="bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 text-6xl text-gray-700 opacity-20 font-black">01</div>
+                <h2 class="text-3xl font-bold text-green-400 mb-6 flex items-center">
+                    <span class="bg-green-500 text-gray-900 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+                    <span data-i18n="phase1_title">第一階段：原始積累</span>
+                </h2>
+                <div class="step-card bg-gray-700/50 p-4 rounded">
+                    <h4 class="font-bold text-white" data-i18n="phase1_subtitle">啟動資金：第一顆綠寶石</h4>
+                    <p class="text-gray-300 mt-2" data-i18n="phase1_desc">放置 <strong>製箭台 (Fletching Table)</strong> 給無業村民，使其變成 <strong>製箭師 (Fletcher)</strong>。<br><span class="text-green-400 font-mono">32 木棒 (Sticks) -> 1 綠寶石</span><br>這是遊戲初期成本最低的交易，只需砍樹即可。</p>
+                </div>
+            </section>
+
+            <!-- HERO IRON FARM SECTION -->
+            <section id="iron-farm-hero" class="bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border-4 border-red-600">
+                <div class="hero-farm p-8 md:p-12 text-center">
+                    <h2 class="text-4xl md:text-5xl font-black text-white drop-shadow-lg mb-4">
+                        <i class="fas fa-industry text-red-500 mr-3"></i> <span data-i18n="iron_title">鐵魔像農場 (IRON FARM)</span>
+                    </h2>
+                    <p class="text-xl text-gray-200 font-bold bg-black/50 inline-block px-4 py-2 rounded" data-i18n="iron_subtitle">這是整個攻略的心臟。沒有它，就沒有無限的綠寶石與裝備。</p>
+                    <div class="mt-6">
+                        <a href="https://www.youtube.com/watch?v=GvDkUNNDyDY" target="_blank" class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full transition shadow-lg transform hover:scale-105">
+                            <i class="fab fa-youtube text-2xl mr-2"></i> <span data-i18n="iron_yt_btn">前往 YouTube 觀看進階高效版 (Voltrox)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-800 p-6 md:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-white text-lg border-l-4 border-red-500 pl-3" data-i18n="iron_videos_title">📺 實戰教學庫 (點擊跳轉)</h3>
+                            <a href="https://www.youtube.com/watch?v=N_Sc0SgJVlU" target="_blank" class="video-card block w-full rounded-lg overflow-hidden border-2 border-gray-600 shadow-lg bg-black relative group cursor-pointer aspect-video mb-4">
+                                <img src="https://img.youtube.com/vi/N_Sc0SgJVlU/maxresdefault.jpg" alt="Iron Farm Tutorial Chinese" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-300">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <i class="fas fa-play-circle text-5xl text-white play-icon transition duration-300 drop-shadow-lg mb-1"></i>
+                                    <span class="bg-black/70 text-white px-3 py-1 rounded-full text-xs font-bold" data-i18n="iron_vid1">【新手推薦】中文詳細講解</span>
+                                </div>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=_04G5Nw88tA" target="_blank" class="video-card block w-full rounded-lg overflow-hidden border-2 border-gray-600 shadow-lg bg-black relative group cursor-pointer aspect-video">
+                                <img src="https://img.youtube.com/vi/_04G5Nw88tA/maxresdefault.jpg" alt="Iron Farm Tutorial PixelRon" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition duration-300">
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <i class="fas fa-bolt text-5xl text-yellow-400 play-icon transition duration-300 drop-shadow-lg mb-1"></i>
+                                    <span class="bg-yellow-600/80 text-white px-3 py-1 rounded-full text-xs font-bold" data-i18n="iron_vid2">【極速 2 分鐘】快速上手版</span>
+                                </div>
+                            </a>
+                            <div class="text-[10px] text-gray-500 italic text-center" data-i18n="iron_vid_note">*已停用嵌入播放以防止部分瀏覽器報錯，請點擊卡片跳轉至 YouTube 觀看。</div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h3 class="font-bold text-white text-lg border-l-4 border-yellow-500 pl-3" data-i18n="iron_steps_title">🏗️ 建造關鍵結構 (圖解)</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="iso-step bg-gray-700 p-4 rounded-lg border border-gray-600 shadow flex flex-col items-center text-center">
+                                    <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center mb-2 border-2 border-white text-sm font-bold">1</div>
+                                    <i class="fas fa-layer-group text-2xl text-blue-400 mb-2"></i>
+                                    <h4 class="font-bold text-white text-xs" data-i18n="step1_title">高空作業</h4>
+                                    <p class="text-[10px] text-gray-400 mt-1" data-i18n="step1_desc">離地 >12 格<br>控制生成點</p>
+                                </div>
+                                <div class="iso-step bg-gray-700 p-4 rounded-lg border border-gray-600 shadow flex flex-col items-center text-center">
+                                    <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center mb-2 border-2 border-white text-sm font-bold">2</div>
+                                    <i class="fas fa-bed text-2xl text-red-400 mb-2"></i>
+                                    <h4 class="font-bold text-white text-xs" data-i18n="step2_title">村民安置</h4>
+                                    <p class="text-[10px] text-gray-400 mt-1" data-i18n="step2_desc">3 村民 + 3 床<br>確保認領成功</p>
+                                </div>
+                                <div class="iso-step bg-gray-700 p-4 rounded-lg border border-gray-600 shadow flex flex-col items-center text-center">
+                                    <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center mb-2 border-2 border-white text-sm font-bold">3</div>
+                                    <i class="fas fa-skull-crossbones text-2xl text-green-500 mb-2"></i>
+                                    <h4 class="font-bold text-white text-xs" data-i18n="step3_title">恐慌來源</h4>
+                                    <p class="text-[10px] text-gray-400 mt-1" data-i18n="step3_desc">殭屍+船+命名牌<br>防止消失</p>
+                                </div>
+                                <div class="iso-step bg-gray-700 p-4 rounded-lg border border-gray-600 shadow flex flex-col items-center text-center">
+                                    <div class="w-10 h-10 bg-gray-600 rounded-full flex items-center justify-center mb-2 border-2 border-white text-sm font-bold">4</div>
+                                    <i class="fas fa-fire-alt text-2xl text-orange-500 mb-2"></i>
+                                    <h4 class="font-bold text-white text-xs" data-i18n="step4_title">處決裝置</h4>
+                                    <p class="text-[10px] text-gray-400 mt-1" data-i18n="step4_desc">水流匯集<br>岩漿擊殺</p>
+                                </div>
+                            </div>
+                            <div class="bg-gray-700/50 p-4 rounded border border-gray-600">
+                                <h4 class="font-bold text-white text-sm mb-2"><i class="fas fa-clipboard-list text-yellow-400 mr-2"></i><span data-i18n="iron_notes_title">詳細步驟補充：</span></h4>
+                                <ul class="text-xs text-gray-300 space-y-2">
+                                    <li data-i18n="iron_note1">• <strong>命名殭屍</strong>：必須使用命名牌，否則離開後殭屍會消失，農場停擺。</li>
+                                    <li data-i18n="iron_note2">• <strong>視線阻隔</strong>：村民需要週期性睡覺來重置魔像生成，因此視線不能被殭屍永久佔據。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STRATEGY SECTION -->
+            <section id="leveling-strategy" class="bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700">
+                <div class="flex items-center mb-6">
+                    <span class="bg-yellow-500 text-gray-900 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">?</span>
+                    <h2 class="text-3xl font-bold text-white" data-i18n="strategy_title">戰術抉擇：如何解鎖「鐵錠換綠寶石」？</h2>
+                </div>
+                <div class="bg-blue-900/30 p-4 rounded mb-6 border-l-4 border-blue-500">
+                    <p class="text-gray-300" data-i18n="strategy_problem"><strong>問題核心：</strong> 盔甲匠、工具匠、武器匠在 <span class="text-white font-bold">等級 1 (新手)</span> 時不收鐵錠。他們只收 <span class="text-gray-400 bg-gray-700 px-1 rounded">煤炭</span>。你必須把他們升到 <span class="text-yellow-400 font-bold">等級 2 (學徒)</span> 才能開始用鐵錠換綠寶石。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="plan-card bg-gray-700 p-6 rounded-lg border-2 border-gray-600 hover:border-green-500 relative">
+                        <div class="absolute top-0 right-0 bg-green-500 text-gray-900 text-xs font-bold px-2 py-1 rounded-bl" data-i18n="plan_a_badge">推薦度 ⭐⭐⭐</div>
+                        <h3 class="text-xl font-bold text-white mb-4"><i class="fas fa-hammer mr-2 text-gray-400"></i><span data-i18n="plan_a_title">方案 A：少量採煤 (最省事)</span></h3>
+                        <p class="text-gray-300 mb-4 text-sm" data-i18n="plan_a_desc">雖然這叫「零挖礦」，但為了啟動方便，我們允許在地表挖一點煤炭。</p>
+                        <ul class="text-sm text-gray-400 space-y-2 mb-4">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> <span data-i18n="plan_a_diff"><strong>難度：</strong> 低 (地表山壁常見)</span></li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i> <span data-i18n="plan_a_req"><strong>需求：</strong> 約 45-60 個煤炭</span></li>
+                        </ul>
+                    </div>
+                    <div class="plan-card bg-gray-700 p-6 rounded-lg border-2 border-gray-600 hover:border-yellow-500 relative">
+                        <div class="absolute top-0 right-0 bg-yellow-600 text-white text-xs font-bold px-2 py-1 rounded-bl" data-i18n="plan_b_badge">純淨度 ⭐⭐⭐⭐⭐</div>
+                        <h3 class="text-xl font-bold text-white mb-4"><i class="fas fa-money-bill-wave mr-2 text-green-400"></i><span data-i18n="plan_b_title">方案 B：綠寶石反向購買</span></h3>
+                        <p class="text-gray-300 mb-4 text-sm" data-i18n="plan_b_desc">堅持「完全不挖礦」玩家專用。利用賣木棒換來的綠寶石，向<strong>等級 1 (新手)</strong> 商人購買商品來強行升級。</p>
+                        <ul class="text-sm text-gray-400 space-y-2 mb-4">
+                            <li><i class="fas fa-user-shield text-blue-400 mr-2"></i> <span data-i18n="plan_b_armorer"><strong>盔甲匠 (Lv1)：</strong> 購買 鐵靴/鐵頭盔/鐵護腿</span></li>
+                            <li><i class="fas fa-gavel text-red-400 mr-2"></i> <span data-i18n="plan_b_weapon"><strong>武器匠 (Lv1)：</strong> 購買 鐵斧 (約 6-9 綠寶石)</span></li>
+                            <li><i class="fas fa-tools text-yellow-400 mr-2"></i> <span data-i18n="plan_b_tool"><strong>工具匠 (Lv1)：</strong> 購買 石製工具 (約 1 綠寶石)</span></li>
+                            <li class="mt-2 text-xs text-gray-500 italic border-t border-gray-600 pt-2" data-i18n="plan_b_note">註：購買約 3-4 次即可升至等級 2，解鎖鐵錠回收交易。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phase 3 -->
+            <section id="phase3" class="bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 text-6xl text-gray-700 opacity-20 font-black">03</div>
+                <h2 class="text-3xl font-bold text-purple-400 mb-6 flex items-center">
+                    <span class="bg-purple-500 text-gray-900 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">3</span>
+                    <span data-i18n="phase3_title">第三階段：交易所 (The Trading Hall)</span>
+                </h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-700 rounded-lg overflow-hidden border border-gray-600 shadow-lg">
+                        <div class="bg-blue-600 p-3 text-white font-bold flex items-center justify-between">
+                            <span data-i18n="armorer">🛡️ 盔甲匠 (Armorer)</span>
+                            <span class="text-xs bg-blue-800 px-2 py-1 rounded" data-i18n="blast_furnace">高爐</span>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div class="bg-gray-900 p-3 rounded border border-gray-600">
+                                <h4 class="text-xs font-bold text-gray-400 mb-2 border-b border-gray-700 pb-1" data-i18n="workstation">🔨 工作站製作</h4>
+                                <div class="flex items-center gap-3">
+                                    <div class="text-2xl">🔥</div>
+                                    <div class="text-xs text-gray-300 space-y-1">
+                                        <div data-i18n="armorer_recipe1">• 5 鐵錠 + 1 熔爐</div>
+                                        <div data-i18n="armorer_recipe2">• 3 平滑石</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between border-b border-gray-600 pb-1">
+                                    <span class="text-gray-400" data-i18n="level2">等級 2</span>
+                                    <span data-i18n="accepts_iron">開始收鐵錠</span>
+                                </div>
+                                <div class="flex justify-between text-yellow-300 font-bold">
+                                    <span data-i18n="level5">等級 5 (大師)</span>
+                                    <span data-i18n="armorer_master">鑽石 頭/胸</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg overflow-hidden border border-gray-600 shadow-lg">
+                        <div class="bg-yellow-600 p-3 text-white font-bold flex items-center justify-between">
+                            <span data-i18n="toolsmith">⛏️ 工具匠 (Toolsmith)</span>
+                            <span class="text-xs bg-yellow-800 px-2 py-1 rounded" data-i18n="smithing_table">鍛造台</span>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div class="bg-gray-900 p-3 rounded border border-gray-600">
+                                <h4 class="text-xs font-bold text-gray-400 mb-2 border-b border-gray-700 pb-1" data-i18n="workstation">🔨 工作站製作</h4>
+                                <div class="flex items-center gap-3">
+                                    <div class="text-2xl">⚒️</div>
+                                    <div class="text-xs text-gray-300 space-y-1">
+                                        <div data-i18n="toolsmith_recipe1">• 2 鐵錠</div>
+                                        <div data-i18n="toolsmith_recipe2">• 4 木板</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between border-b border-gray-600 pb-1">
+                                    <span class="text-gray-400" data-i18n="level2">等級 2</span>
+                                    <span data-i18n="accepts_iron">開始收鐵錠</span>
+                                </div>
+                                <div class="flex justify-between text-yellow-300 font-bold">
+                                    <span data-i18n="level5">等級 5 (大師)</span>
+                                    <span data-i18n="toolsmith_master">鑽石 鎬</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg overflow-hidden border border-gray-600 shadow-lg">
+                        <div class="bg-red-600 p-3 text-white font-bold flex items-center justify-between">
+                            <span data-i18n="weaponsmith">⚔️ 武器匠 (Weaponsmith)</span>
+                            <span class="text-xs bg-red-800 px-2 py-1 rounded" data-i18n="grindstone">砂輪</span>
+                        </div>
+                        <div class="p-4 space-y-4">
+                            <div class="bg-gray-900 p-3 rounded border border-gray-600">
+                                <h4 class="text-xs font-bold text-gray-400 mb-2 border-b border-gray-700 pb-1" data-i18n="workstation">🔨 工作站製作</h4>
+                                <div class="flex items-center gap-3">
+                                    <div class="text-2xl">⚙️</div>
+                                    <div class="text-xs text-gray-300 space-y-1">
+                                        <div data-i18n="weaponsmith_recipe1">• 2 木棒 + 2 木板</div>
+                                        <div data-i18n="weaponsmith_recipe2">• 1 石半磚</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between border-b border-gray-600 pb-1">
+                                    <span class="text-gray-400" data-i18n="level2">等級 2</span>
+                                    <span data-i18n="accepts_iron">開始收鐵錠</span>
+                                </div>
+                                <div class="flex justify-between text-yellow-300 font-bold">
+                                    <span data-i18n="level5">等級 5 (大師)</span>
+                                    <span data-i18n="weaponsmith_master">鑽石 斧</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Mechanics -->
+            <section id="discount" class="bg-gray-800 rounded-xl p-8 shadow-xl border border-gray-700">
+                <h2 class="text-3xl font-bold text-pink-400 mb-6 flex items-center">
+                    <i class="fas fa-percent mr-3"></i> <span data-i18n="discount_title">進階：價格壓榨機制</span>
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+                    <div class="bg-gray-700/50 p-4 rounded border border-pink-900/30">
+                        <h3 class="font-bold text-white mb-2" data-i18n="discount_method1_title">方法一：殭屍治療 (永久折扣)</h3>
+                        <p class="text-gray-400" data-i18n="discount_method1_desc">建議難度：<strong>Hard</strong> (確保村民 100% 變殭屍)。使用虛弱藥水 + 金蘋果治療。原價 30 💚 的裝備最高可降至 1 💚。</p>
+                    </div>
+                    <div class="bg-gray-700/50 p-4 rounded border border-pink-900/30">
+                        <h3 class="font-bold text-white mb-2" data-i18n="discount_method2_title">方法二：村莊英雄 (臨時折扣)</h3>
+                        <p class="text-gray-400" data-i18n="discount_method2_desc">擊敗襲擊 (Raid) 獲得。全村物價大幅下降，適合在大規模採購附魔書或裝備時使用。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Endgame Checklist -->
+            <section id="endgame" class="bg-gradient-to-br from-green-900 to-gray-900 rounded-xl p-8 shadow-2xl border border-green-700">
+                <h2 class="text-3xl font-black text-white mb-8 text-center border-b border-green-700 pb-4" data-i18n="endgame_title">🎓 最終畢業清單</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <ul class="space-y-3">
+                        <li class="flex items-center bg-gray-800 p-3 rounded transition hover:bg-gray-700">
+                            <input type="checkbox" class="w-5 h-5 text-green-500 rounded mr-3 cursor-pointer">
+                            <span class="cursor-pointer" data-i18n="checklist1">甘蔗/竹子/造林場 (紙與木棒來源)</span>
+                        </li>
+                        <li class="flex items-center bg-gray-800 p-3 rounded transition hover:bg-gray-700">
+                            <input type="checkbox" class="w-5 h-5 text-green-500 rounded mr-3 cursor-pointer">
+                            <span class="cursor-pointer" data-i18n="checklist2">鐵魔像農場穩定運作</span>
+                        </li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-center bg-gray-800 p-3 rounded transition hover:bg-gray-700">
+                            <input type="checkbox" class="w-5 h-5 text-green-500 rounded mr-3 cursor-pointer">
+                            <span class="cursor-pointer" data-i18n="checklist3">鑽石全套防具 (修補與附魔)</span>
+                        </li>
+                        <li class="flex items-center bg-gray-800 p-3 rounded transition hover:bg-gray-700">
+                            <input type="checkbox" class="w-5 h-5 text-green-500 rounded mr-3 cursor-pointer">
+                            <span class="cursor-pointer" data-i18n="checklist4">鑽石劍與頂級工具</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const translations = {
+            'zh-TW': {
+                title: '零挖礦全鑽裝', subtitle: 'Minecraft Java 1.21+ 教科書',
+                nav_intro: '核心觀念', nav_phase1: '第一階段：原始積累', nav_iron: '鐵魔像農場 (必看)',
+                nav_unlock: '關鍵：解鎖鐵交易', nav_phase3: '第三階段：交易所', nav_discount: '進階：壓榨機制', nav_endgame: '最終畢業清單',
+                hero_title: '不挖一顆鑽石，取得最強裝備',
+                hero_desc: '本攻略的核心在於顛覆傳統「挖礦 -> 製作」的流程。<br>我們利用 <span class="text-green-400 font-bold">村民交易</span> 與 <span class="text-green-400 font-bold">自動化農場</span>，將可再生資源轉化為頂級附魔裝備。',
+                phase1_title: '第一階段：原始積累', phase1_subtitle: '啟動資金：第一顆綠寶石',
+                phase1_desc: '放置 <strong>製箭台 (Fletching Table)</strong> 給無業村民，使其變成 <strong>製箭師 (Fletcher)</strong>。<br><span class="text-green-400 font-mono">32 木棒 (Sticks) -> 1 綠寶石</span><br>這是遊戲初期成本最低的交易，只需砍樹即可。',
+                iron_title: '鐵魔像農場 (IRON FARM)', iron_subtitle: '這是整個攻略的心臟。沒有它，就沒有無限的綠寶石與裝備。',
+                iron_yt_btn: '前往 YouTube 觀看進階高效版 (Voltrox)', iron_videos_title: '📺 實戰教學庫 (點擊跳轉)',
+                iron_vid1: '【新手推薦】中文詳細講解', iron_vid2: '【極速 2 分鐘】快速上手版',
+                iron_vid_note: '*已停用嵌入播放以防止部分瀏覽器報錯，請點擊卡片跳轉至 YouTube 觀看。',
+                iron_steps_title: '🏗️ 建造關鍵結構 (圖解)',
+                step1_title: '高空作業', step1_desc: '離地 >12 格<br>控制生成點',
+                step2_title: '村民安置', step2_desc: '3 村民 + 3 床<br>確保認領成功',
+                step3_title: '恐慌來源', step3_desc: '殭屍+船+命名牌<br>防止消失',
+                step4_title: '處決裝置', step4_desc: '水流匯集<br>岩漿擊殺',
+                iron_notes_title: '詳細步驟補充：',
+                iron_note1: '• <strong>命名殭屍</strong>：必須使用命名牌，否則離開後殭屍會消失，農場停擺。',
+                iron_note2: '• <strong>視線阻隔</strong>：村民需要週期性睡覺來重置魔像生成，因此視線不能被殭屍永久佔據。',
+                strategy_title: '戰術抉擇：如何解鎖「鐵錠換綠寶石」？',
+                strategy_problem: '<strong>問題核心：</strong> 盔甲匠、工具匠、武器匠在 <span class="text-white font-bold">等級 1 (新手)</span> 時不收鐵錠。他們只收 <span class="text-gray-400 bg-gray-700 px-1 rounded">煤炭</span>。你必須把他們升到 <span class="text-yellow-400 font-bold">等級 2 (學徒)</span> 才能開始用鐵錠換綠寶石。',
+                plan_a_badge: '推薦度 ⭐⭐⭐', plan_a_title: '方案 A：少量採煤 (最省事)',
+                plan_a_desc: '雖然這叫「零挖礦」，但為了啟動方便，我們允許在地表挖一點煤炭。',
+                plan_a_diff: '<strong>難度：</strong> 低 (地表山壁常見)', plan_a_req: '<strong>需求：</strong> 約 45-60 個煤炭',
+                plan_b_badge: '純淨度 ⭐⭐⭐⭐⭐', plan_b_title: '方案 B：綠寶石反向購買',
+                plan_b_desc: '堅持「完全不挖礦」玩家專用。利用賣木棒換來的綠寶石，向<strong>等級 1 (新手)</strong> 商人購買商品來強行升級。',
+                plan_b_armorer: '<strong>盔甲匠 (Lv1)：</strong> 購買 鐵靴/鐵頭盔/鐵護腿',
+                plan_b_weapon: '<strong>武器匠 (Lv1)：</strong> 購買 鐵斧 (約 6-9 綠寶石)',
+                plan_b_tool: '<strong>工具匠 (Lv1)：</strong> 購買 石製工具 (約 1 綠寶石)',
+                plan_b_note: '註：購買約 3-4 次即可升至等級 2，解鎖鐵錠回收交易。',
+                phase3_title: '第三階段：交易所 (The Trading Hall)',
+                armorer: '🛡️ 盔甲匠 (Armorer)', toolsmith: '⛏️ 工具匠 (Toolsmith)', weaponsmith: '⚔️ 武器匠 (Weaponsmith)',
+                blast_furnace: '高爐', smithing_table: '鍛造台', grindstone: '砂輪', workstation: '🔨 工作站製作',
+                armorer_recipe1: '• 5 鐵錠 + 1 熔爐', armorer_recipe2: '• 3 平滑石',
+                toolsmith_recipe1: '• 2 鐵錠', toolsmith_recipe2: '• 4 木板',
+                weaponsmith_recipe1: '• 2 木棒 + 2 木板', weaponsmith_recipe2: '• 1 石半磚',
+                level2: '等級 2', level5: '等級 5 (大師)', accepts_iron: '開始收鐵錠',
+                armorer_master: '鑽石 頭/胸', toolsmith_master: '鑽石 鎬', weaponsmith_master: '鑽石 斧',
+                discount_title: '進階：價格壓榨機制',
+                discount_method1_title: '方法一：殭屍治療 (永久折扣)',
+                discount_method1_desc: '建議難度：<strong>Hard</strong> (確保村民 100% 變殭屍)。使用虛弱藥水 + 金蘋果治療。原價 30 💚 的裝備最高可降至 1 💚。',
+                discount_method2_title: '方法二：村莊英雄 (臨時折扣)',
+                discount_method2_desc: '擊敗襲擊 (Raid) 獲得。全村物價大幅下降，適合在大規模採購附魔書或裝備時使用。',
+                endgame_title: '🎓 最終畢業清單',
+                checklist1: '甘蔗/竹子/造林場 (紙與木棒來源)', checklist2: '鐵魔像農場穩定運作',
+                checklist3: '鑽石全套防具 (修補與附魔)', checklist4: '鑽石劍與頂級工具'
+            },
+            'en': {
+                title: 'Zero Mining Full Diamond', subtitle: 'Minecraft Java 1.21+ Guide',
+                nav_intro: 'Core Concept', nav_phase1: 'Phase 1: Accumulation', nav_iron: 'Iron Farm (Must Read)',
+                nav_unlock: 'Key: Unlock Iron Trade', nav_phase3: 'Phase 3: Trading Hall', nav_discount: 'Advanced: Discounts', nav_endgame: 'Endgame Checklist',
+                hero_title: 'Get the Best Gear Without Mining a Single Diamond',
+                hero_desc: 'This guide subverts the traditional "mining -> crafting" process.<br>We use <span class="text-green-400 font-bold">villager trading</span> and <span class="text-green-400 font-bold">automated farms</span> to convert renewable resources into top-tier enchanted gear.',
+                phase1_title: 'Phase 1: Primitive Accumulation', phase1_subtitle: 'Startup Capital: Your First Emerald',
+                phase1_desc: 'Place a <strong>Fletching Table</strong> next to an unemployed villager to turn them into a <strong>Fletcher</strong>.<br><span class="text-green-400 font-mono">32 Sticks -> 1 Emerald</span><br>This is the cheapest trade early game - just chop trees!',
+                iron_title: 'IRON GOLEM FARM', iron_subtitle: 'The heart of this strategy. Without it, no infinite emeralds or gear.',
+                iron_yt_btn: 'Watch Advanced Version on YouTube (Voltrox)', iron_videos_title: '📺 Tutorial Library (Click to Jump)',
+                iron_vid1: '【Beginner】Detailed Chinese Guide', iron_vid2: '【2 Min Speed Build】Quick Start',
+                iron_vid_note: '*Embedding disabled to prevent browser errors. Click cards to watch on YouTube.',
+                iron_steps_title: '🏗️ Key Structure Guide',
+                step1_title: 'Build High', step1_desc: '>12 blocks up<br>Control spawn',
+                step2_title: 'Villager Setup', step2_desc: '3 Villagers + 3 Beds<br>Ensure bed claiming',
+                step3_title: 'Panic Source', step3_desc: 'Zombie+Boat+Name Tag<br>Prevent despawn',
+                step4_title: 'Kill Chamber', step4_desc: 'Water funnel<br>Lava kill',
+                iron_notes_title: 'Detailed Notes:',
+                iron_note1: '• <strong>Name the Zombie</strong>: Must use a name tag, or the zombie despawns when you leave.',
+                iron_note2: '• <strong>Line of Sight</strong>: Villagers need periodic sleep to reset golem spawns, so zombie cannot block sight permanently.',
+                strategy_title: 'Tactical Choice: How to Unlock "Iron for Emeralds"?',
+                strategy_problem: '<strong>Core Problem:</strong> Armorer, Toolsmith, and Weaponsmith at <span class="text-white font-bold">Level 1 (Novice)</span> don\'t accept iron. They only take <span class="text-gray-400 bg-gray-700 px-1 rounded">Coal</span>. You must level them to <span class="text-yellow-400 font-bold">Level 2 (Apprentice)</span> to trade iron for emeralds.',
+                plan_a_badge: 'Recommended ⭐⭐⭐', plan_a_title: 'Plan A: Mine Some Coal (Easiest)',
+                plan_a_desc: 'Although this is called "zero mining", we allow some surface coal mining for convenience.',
+                plan_a_diff: '<strong>Difficulty:</strong> Low (common on hillsides)', plan_a_req: '<strong>Required:</strong> About 45-60 Coal',
+                plan_b_badge: 'Purity ⭐⭐⭐⭐⭐', plan_b_title: 'Plan B: Reverse Purchase with Emeralds',
+                plan_b_desc: 'For "absolutely no mining" purists. Use emeralds from selling sticks to buy items from <strong>Level 1</strong> merchants to force level-ups.',
+                plan_b_armorer: '<strong>Armorer (Lv1):</strong> Buy Iron Boots/Helmet/Leggings',
+                plan_b_weapon: '<strong>Weaponsmith (Lv1):</strong> Buy Iron Axe (~6-9 Emeralds)',
+                plan_b_tool: '<strong>Toolsmith (Lv1):</strong> Buy Stone Tools (~1 Emerald)',
+                plan_b_note: 'Note: ~3-4 purchases to reach Level 2 and unlock iron trade.',
+                phase3_title: 'Phase 3: The Trading Hall',
+                armorer: '🛡️ Armorer', toolsmith: '⛏️ Toolsmith', weaponsmith: '⚔️ Weaponsmith',
+                blast_furnace: 'Blast Furnace', smithing_table: 'Smithing Table', grindstone: 'Grindstone', workstation: '🔨 Workstation Recipe',
+                armorer_recipe1: '• 5 Iron Ingots + 1 Furnace', armorer_recipe2: '• 3 Smooth Stone',
+                toolsmith_recipe1: '• 2 Iron Ingots', toolsmith_recipe2: '• 4 Planks',
+                weaponsmith_recipe1: '• 2 Sticks + 2 Planks', weaponsmith_recipe2: '• 1 Stone Slab',
+                level2: 'Level 2', level5: 'Level 5 (Master)', accepts_iron: 'Accepts Iron',
+                armorer_master: 'Diamond Helmet/Chest', toolsmith_master: 'Diamond Pickaxe', weaponsmith_master: 'Diamond Axe',
+                discount_title: 'Advanced: Price Manipulation',
+                discount_method1_title: 'Method 1: Zombie Cure (Permanent)',
+                discount_method1_desc: 'Recommended: <strong>Hard</strong> difficulty (100% zombification). Use Weakness Potion + Golden Apple. Items priced at 30 💚 can drop to 1 💚.',
+                discount_method2_title: 'Method 2: Hero of the Village (Temporary)',
+                discount_method2_desc: 'Obtained by defeating a Raid. Village-wide price reduction, great for bulk purchasing enchanted books or gear.',
+                endgame_title: '🎓 Endgame Checklist',
+                checklist1: 'Sugar Cane/Bamboo/Tree Farm (Paper & Sticks)', checklist2: 'Iron Farm Running Stable',
+                checklist3: 'Full Diamond Armor (Mending & Enchanted)', checklist4: 'Diamond Sword & Top Tools'
+            },
+            'ja': {
+                title: 'ゼロ採掘フルダイヤ', subtitle: 'Minecraft Java 1.21+ ガイド',
+                nav_intro: 'コア概念', nav_phase1: '第1段階：資源蓄積', nav_iron: 'アイアンゴーレムトラップ (必読)',
+                nav_unlock: '鍵：鉄取引解除', nav_phase3: '第3段階：交易所', nav_discount: '上級：値引き術', nav_endgame: '最終チェックリスト',
+                hero_title: 'ダイヤを一つも掘らずに最強装備を手に入れる',
+                hero_desc: 'このガイドは従来の「採掘 -> 製作」の流れを覆します。<br><span class="text-green-400 font-bold">村人取引</span>と<span class="text-green-400 font-bold">自動化農場</span>を活用し、再生可能な資源を最高級のエンチャント装備に変換します。',
+                phase1_title: '第1段階：原始蓄積', phase1_subtitle: 'スタート資金：最初のエメラルド',
+                phase1_desc: '<strong>矢師の作業台 (Fletching Table)</strong> を無職の村人の隣に置いて<strong>矢師 (Fletcher)</strong> にします。<br><span class="text-green-400 font-mono">棒32本 -> エメラルド1個</span><br>序盤で最もコスパの良い取引です。木を切るだけ！',
+                iron_title: 'アイアンゴーレムトラップ', iron_subtitle: '攻略の心臓部。これなしでは無限のエメラルドも装備もない。',
+                iron_yt_btn: 'YouTubeで上級版を見る (Voltrox)', iron_videos_title: '📺 チュートリアル集 (クリックで移動)',
+                iron_vid1: '【初心者向け】中国語詳細解説', iron_vid2: '【2分速攻】クイックスタート版',
+                iron_vid_note: '*ブラウザエラー防止のため埋め込み無効。カードクリックでYouTubeへ。',
+                iron_steps_title: '🏗️ 建築キーポイント',
+                step1_title: '高所作業', step1_desc: '地上12ブロック以上<br>スポーン制御',
+                step2_title: '村人配置', step2_desc: '村人3人 + ベッド3つ<br>認識確認',
+                step3_title: 'パニック源', step3_desc: 'ゾンビ+ボート+名札<br>デスポーン防止',
+                step4_title: '処理装置', step4_desc: '水流集約<br>溶岩キル',
+                iron_notes_title: '詳細メモ：',
+                iron_note1: '• <strong>ゾンビに名札</strong>：名札必須。離れるとゾンビが消えてトラップ停止。',
+                iron_note2: '• <strong>視線遮断</strong>：村人は定期的に寝てゴーレムスポーンをリセットする必要があり、ゾンビに永久に視線を奪われてはならない。',
+                strategy_title: '戦術選択：「鉄をエメラルドに」を解除するには？',
+                strategy_problem: '<strong>核心問題：</strong> 防具鍛冶、道具鍛冶、武器鍛冶は<span class="text-white font-bold">レベル1 (新米)</span> では鉄を受け取らない。<span class="text-gray-400 bg-gray-700 px-1 rounded">石炭</span>のみ。<span class="text-yellow-400 font-bold">レベル2 (見習い)</span> に上げて鉄取引を解除する必要がある。',
+                plan_a_badge: 'おすすめ ⭐⭐⭐', plan_a_title: 'プランA：少量の石炭採掘 (最も簡単)',
+                plan_a_desc: '「ゼロ採掘」とは言うものの、便宜上、地表の石炭を少し掘ることを許可します。',
+                plan_a_diff: '<strong>難易度：</strong> 低 (山肌によくある)', plan_a_req: '<strong>必要量：</strong> 約45-60個の石炭',
+                plan_b_badge: '純度 ⭐⭐⭐⭐⭐', plan_b_title: 'プランB：エメラルド逆購入',
+                plan_b_desc: '「絶対採掘しない」プレイヤー専用。棒を売って得たエメラルドで<strong>レベル1</strong>商人から商品を購入して強制レベルアップ。',
+                plan_b_armorer: '<strong>防具鍛冶 (Lv1)：</strong> 鉄のブーツ/ヘルメット/レギンスを購入',
+                plan_b_weapon: '<strong>武器鍛冶 (Lv1)：</strong> 鉄の斧を購入 (約6-9エメラルド)',
+                plan_b_tool: '<strong>道具鍛冶 (Lv1)：</strong> 石の道具を購入 (約1エメラルド)',
+                plan_b_note: '注：約3-4回の購入でレベル2に到達し、鉄取引解除。',
+                phase3_title: '第3段階：交易所 (The Trading Hall)',
+                armorer: '🛡️ 防具鍛冶', toolsmith: '⛏️ 道具鍛冶', weaponsmith: '⚔️ 武器鍛冶',
+                blast_furnace: '溶鉱炉', smithing_table: '鍛冶台', grindstone: '砥石', workstation: '🔨 作業台レシピ',
+                armorer_recipe1: '• 鉄インゴット5 + かまど1', armorer_recipe2: '• 滑らかな石3',
+                toolsmith_recipe1: '• 鉄インゴット2', toolsmith_recipe2: '• 板材4',
+                weaponsmith_recipe1: '• 棒2 + 板材2', weaponsmith_recipe2: '• 石のハーフブロック1',
+                level2: 'レベル2', level5: 'レベル5 (達人)', accepts_iron: '鉄受付開始',
+                armorer_master: 'ダイヤ 頭/胸', toolsmith_master: 'ダイヤ ツルハシ', weaponsmith_master: 'ダイヤ 斧',
+                discount_title: '上級：価格操作術',
+                discount_method1_title: '方法1：ゾンビ治療 (永久割引)',
+                discount_method1_desc: '推奨難易度：<strong>ハード</strong> (村人100%ゾンビ化)。弱化のポーション + 金のリンゴで治療。30 💚 の装備が最安1 💚 に。',
+                discount_method2_title: '方法2：村の英雄 (一時割引)',
+                discount_method2_desc: '襲撃 (Raid) 撃退で獲得。村全体の価格が大幅下落。エンチャント本や装備の大量購入に最適。',
+                endgame_title: '🎓 最終チェックリスト',
+                checklist1: 'サトウキビ/竹/植林場 (紙と棒の供給源)', checklist2: 'アイアンゴーレムトラップ安定稼働',
+                checklist3: 'ダイヤフル装備 (修繕＆エンチャント)', checklist4: 'ダイヤ剣＆最強ツール'
+            }
+        };
+
+        const langLabels = { 'zh-TW': '繁中', 'en': 'EN', 'ja': '日本語' };
+
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang === 'zh-TW' ? 'zh-TW' : lang === 'ja' ? 'ja' : 'en';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+            });
+
+            const label = langLabels[lang] || lang;
+            document.getElementById('current-lang').textContent = label;
+            const mobileLang = document.getElementById('current-lang-mobile');
+            if (mobileLang) mobileLang.textContent = label;
+
+            localStorage.setItem('preferred-lang', lang);
+        }
+
+        document.querySelectorAll('.lang-option').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+
+        // Init
+        const savedLang = localStorage.getItem('preferred-lang') || 'zh-TW';
+        setLanguage(savedLang);
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('hidden');
+            if (!sidebar.classList.contains('hidden')) {
+                sidebar.classList.add('fixed', 'inset-0', 'z-50', 'h-full', 'w-full');
+            } else {
+                sidebar.classList.remove('fixed', 'inset-0', 'z-50', 'h-full', 'w-full');
+            }
+        }
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const text = this.nextElementSibling;
+                if(this.checked) {
+                    this.parentElement.classList.add('opacity-50');
+                    text.classList.add('line-through');
+                } else {
+                    this.parentElement.classList.remove('opacity-50');
+                    text.classList.remove('line-through');
+                }
+            });
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) toggleSidebar();
+            });
+        });
+    </script>
+</body>
+</html>
